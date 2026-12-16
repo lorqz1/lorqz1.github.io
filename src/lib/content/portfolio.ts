@@ -219,6 +219,12 @@ export const PROJECTS: readonly Project[] = [
 	}
 ];
 
+export const STATUS_STYLES: Record<ProjectStatusVariant, string> = {
+	ongoing: 'border-amber-600/30 bg-amber-500/15 text-amber-800 dark:text-amber-300',
+	live: 'border-emerald-600/30 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300',
+	archive: 'border-border bg-surface-alt text-ink-muted'
+};
+
 export const PROJECT_CATEGORIES: readonly { id: 'all' | ProjectCategory; label: string }[] = [
 	{ id: 'all', label: 'All' },
 	{ id: 'iot', label: 'Hardware & IoT' },

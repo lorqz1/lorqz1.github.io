@@ -6,9 +6,9 @@
 		PROJECT_CATEGORIES,
 		PROJECTS,
 		SKILL_GROUPS,
+		STATUS_STYLES,
 		type CertIssuer,
-		type ProjectCategory,
-		type ProjectStatusVariant
+		type ProjectCategory
 	} from '$lib/content/portfolio';
 	import Icon from '$lib/components/Icon.svelte';
 	import ProjectMedia from '$lib/components/ProjectMedia.svelte';
@@ -27,12 +27,6 @@
 			? CERTIFICATIONS
 			: CERTIFICATIONS.filter((c) => c.issuer === selectedIssuer)
 	);
-
-	const STATUS_STYLES: Record<ProjectStatusVariant, string> = {
-		ongoing: 'border-amber-600/30 bg-amber-500/15 text-amber-800 dark:text-amber-300',
-		live: 'border-emerald-600/30 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300',
-		archive: 'border-border bg-surface-alt text-ink-muted'
-	};
 </script>
 
 <!-- Hero + Profile Snapshot -->
@@ -238,12 +232,12 @@
 
 		<div class="mt-6 grid gap-5 md:grid-cols-2">
 			<article class="folio-card rounded-[18px] p-5 sm:p-6">
-				<div class="flex items-center justify-between gap-2">
+				<div class="flex flex-wrap items-center justify-between gap-2">
 					<span class="inline-flex items-center gap-2 font-display text-lg font-bold text-ink">
-						<Icon name="graduation-cap" class="h-5 w-5 text-accent-ink" />
+						<Icon name="graduation-cap" class="h-5 w-5 shrink-0 text-accent-ink" />
 						<span>{PROFILE.university}</span>
 					</span>
-					<span class="font-mono text-xs text-accent-ink">{PROFILE.period}</span>
+					<span class="shrink-0 whitespace-nowrap font-mono text-xs text-accent-ink">{PROFILE.period}</span>
 				</div>
 
 				<p class="mt-3 text-sm font-semibold text-ink">{PROFILE.program}</p>

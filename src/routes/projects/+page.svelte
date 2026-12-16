@@ -2,8 +2,8 @@
 	import {
 		PROJECT_CATEGORIES,
 		PROJECTS,
-		type ProjectCategory,
-		type ProjectStatusVariant
+		STATUS_STYLES,
+		type ProjectCategory
 	} from '$lib/content/portfolio';
 	import Icon from '$lib/components/Icon.svelte';
 	import ProjectMedia from '$lib/components/ProjectMedia.svelte';
@@ -15,12 +15,6 @@
 			? PROJECTS
 			: PROJECTS.filter((p) => p.category === selectedCategory)
 	);
-
-	const STATUS_STYLES: Record<ProjectStatusVariant, string> = {
-		ongoing: 'border-amber-600/30 bg-amber-500/15 text-amber-800 dark:text-amber-300',
-		live: 'border-emerald-600/30 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300',
-		archive: 'border-border bg-surface-alt text-ink-muted'
-	};
 </script>
 
 <svelte:head>
