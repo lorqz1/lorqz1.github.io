@@ -22,7 +22,7 @@
 	}
 </script>
 
-<footer id="contact" class="mt-16 border-t border-border bg-surface/85 py-12 backdrop-blur-sm">
+<footer id="contact" class="mt-16 border-t border-border bg-surface py-12">
 	<div class="mx-auto max-w-[1080px] px-5">
 		<div class="grid gap-8 md:grid-cols-12 md:items-center">
 			<div class="md:col-span-6">

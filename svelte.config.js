@@ -14,7 +14,8 @@ const config = {
 		}),
 		paths: {
 			base: ''
-		}
+		},
+		inlineStyleThreshold: 32768
 	}
 };
 

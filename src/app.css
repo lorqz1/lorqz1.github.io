@@ -165,7 +165,6 @@
 			radial-gradient(circle at 86% 6%, var(--wash) 0%, transparent 44%),
 			radial-gradient(var(--dot) 1.15px, transparent 1.15px);
 		background-size: 100% 100%, 28px 28px;
-		background-attachment: fixed;
 	}
 
 	a[href],
