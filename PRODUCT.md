@@ -8,16 +8,16 @@ web
 
 ## Stack
 
-SvelteKit + Pure Tailwind CSS v4 (static prerendered, zero client-side JS) hosted on GitHub Pages
+SvelteKit (Svelte 5 + TypeScript) + Tailwind CSS v4 (static prerendered with interactive client-side JS) hosted on GitHub Pages
 
 ## Users
 
 - **Primary:** Technical recruiters, engineering leads, and research/industry collaborators evaluating an undergraduate Computer Engineering candidate for internships, applied IoT/networking roles, or ML engineering collaborations.
-- **Secondary:** Academic peers, Fapet IPB / IPB University partners, and fellow developers inspecting project repositories, live demos, and certifications.
+- **Secondary:** Academic peers, Fapet IPB / IPB University partners, and fellow developers inspecting project demos, photos/videos, repositories, and certifications.
 
 ## Product Purpose
 
-Present Thevan Erlangga's applied engineering work across Hardware & IoT, Machine Learning, Computer Networks, and Web Applications in a fast, scannable, static portfolio hosted at `https://lorqz1.github.io/`. Success means a visitor can verify his degree program, core projects (with live demos and source repos), Cisco & Google certifications, and direct contact channels within seconds.
+Present Thevan Erlangga's applied engineering projects and verified certifications across Hardware & IoT, Machine Learning, Computer Networks, and Web Applications in a distinctive, interactive portfolio at `https://lorqz1.github.io/`.
 
 ## Positioning
 
@@ -25,20 +25,20 @@ Unlike generic software-only developer portfolios, this site demonstrates full-s
 
 ## Operating Context
 
-Visitors arrive from GitHub (`lorqz1`), email signatures, resumes, or direct links on desktop or mobile browsers. The site is built as a static, zero-client-JavaScript bundle (`csr = false`, `prerender = true`) and served via GitHub Pages.
+Visitors arrive from GitHub (`lorqz1`), email signatures, resumes, or direct links on desktop or mobile browsers. The site is prerendered as a static multi-page SvelteKit build (`/` and `/projects/`) with lightweight client-side interactivity and deployed to GitHub Pages.
 
 ## Capabilities and Constraints
 
-- **Five required sections:** Home, Projects, Skills, Education (including Certifications), and Contact.
-- **Strict Zero-JS runtime:** No client-side JavaScript bundles or hydration; all interactivity (category filtering, disclosure panels, mobile navigation, scroll indicators) must work via native HTML and pure CSS.
+- **Two-page structure:** Home (`/`) with Hero + Profile Snapshot, Featured Projects, Skills, Education & Certifications, and Contact; plus `/projects/` for full project case details, media galleries (photos & videos), and domain filtering.
+- **Project media slots:** Every project supports real photos and videos (pre-populated with clean placeholders in `static/images/projects/` ready for drop-in replacement) plus a lightbox viewer.
+- **Interactive UX:** Domain filter chips, issuer filter tabs for certifications, light/dark theme toggle, copy-to-clipboard contact actions, and responsive mobile navigation.
 - **Language:** Full English, with accurate translations of Indonesian project/certificate descriptions and preserved proper nouns (`IPB University`, `Fapet IPB`, `Teknologi Rekayasa Komputer`, `Angkatan 61`, `Pekanbaru, Riau`, `Siswa Tersertifikasi Gemini - Universitas`).
-- **Performance & Hosting:** Static output in `build/` with `.nojekyll`, deployed via GitHub Actions to `https://lorqz1.github.io/`.
 
 ## Brand Commitments
 
 - **Owner:** Thevan Erlangga (`lorqz1`)
 - **Voice:** Clear, technical, grounded, and direct — no inflated claims or filler.
-- **Aesthetic Constraint:** Modern and minimalist with a distinct personal engineering character.
+- **Aesthetic Constraint:** Minimalist engineering blueprint / lab folio character inspired by clean technical spec sheets, with Thevan's own Mineral Lab & PCB Emerald visual identity.
 
 ## Evidence on Hand
 
@@ -49,10 +49,10 @@ Visitors arrive from GitHub (`lorqz1`), email signatures, resumes, or direct lin
 
 ## Product Principles
 
-1. **Proof before prose:** Every project links directly to its repository and live/archived demo, with concrete technical scope.
-2. **Zero-JS resilience:** Native HTML semantics and modern CSS carry all interaction without fragile client scripts.
+1. **Projects & certifications first:** Lead with real engineering builds, media proof, and verified credentials.
+2. **Intentional interactivity:** Every JS-powered control (filters, lightbox, theme toggle, copy) directly serves scannability and inspection.
 3. **Truthful scope:** Only list verified skills, coursework, projects, and certifications; clearly distinguish ongoing, live, and archived work.
 
 ## Accessibility & Inclusion
 
-Semantic HTML5 landmarks, keyboard-operable native controls (`<details>`, radio labels, `popover`), visible focus indicators, WCAG AA contrast, and `prefers-reduced-motion` support.
+Semantic HTML5 landmarks, keyboard-operable interactive controls (`aria-pressed`, `<dialog>` lightbox with `Escape` and arrow-key navigation), visible focus indicators, WCAG AA contrast in both light and dark modes, and `prefers-reduced-motion` support.
