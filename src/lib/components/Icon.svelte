@@ -15,7 +15,8 @@
 		| 'chevron-left'
 		| 'chevron-right'
 		| 'award'
-		| 'graduation-cap';
+		| 'graduation-cap'
+		| 'download';
 
 	let {
 		name,
@@ -82,5 +83,9 @@
 	{:else if name === 'graduation-cap'}
 		<path d="M22 10v6M2 10l10-5 10 5-10 5z" />
 		<path d="M6 12v5c3 3 9 3 12 0v-5" />
+	{:else if name === 'download'}
+		<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+		<polyline points="7 10 12 15 17 10" />
+		<line x1="12" x2="12" y1="15" y2="3" />
 	{/if}
 </svg>

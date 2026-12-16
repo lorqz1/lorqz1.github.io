@@ -255,17 +255,47 @@
 
 				<ul class="mt-4 divide-y divide-border" aria-live="polite">
 					{#each filteredCerts as cert (cert.id)}
-						<li class="flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0">
-							<div>
-								<p class="text-sm font-semibold text-ink">{cert.title}</p>
-								{#if cert.nativeTitle}
-									<p class="mt-0.5 text-xs text-ink-muted">{cert.nativeTitle}</p>
-								{/if}
-								<p class="mt-0.5 text-xs text-ink-muted">{cert.issuer}</p>
+						<li class="py-3.5 first:pt-0 last:pb-0">
+							<div class="flex items-start justify-between gap-3">
+								<div>
+									<p class="text-sm font-semibold text-ink">{cert.title}</p>
+									{#if cert.nativeTitle}
+										<p class="mt-0.5 text-xs text-ink-muted">{cert.nativeTitle}</p>
+									{/if}
+									<p class="mt-0.5 text-xs text-ink-muted">
+										{cert.issuer} · {cert.issued}
+									</p>
+									{#if cert.credentialId}
+										<p class="mt-0.5 font-mono text-[11px] text-ink-muted">
+											ID: {cert.credentialId}
+										</p>
+									{/if}
+								</div>
+								<span class="shrink-0 rounded-md border border-border bg-canvas px-2 py-0.5 font-mono text-[11px] font-semibold text-accent-ink">
+									{cert.code}
+								</span>
 							</div>
-							<span class="shrink-0 rounded-md border border-border bg-canvas px-2 py-0.5 font-mono text-[11px] font-semibold text-accent-ink">
-								{cert.code}
-							</span>
+
+							<div class="mt-2.5 flex flex-wrap items-center gap-4 text-xs font-semibold">
+								<a
+									href={cert.pdfUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="inline-flex min-h-9 items-center gap-1 text-accent-ink hover:underline"
+								>
+									<span>View Certificate (PDF)</span>
+									<Icon name="arrow-up-right" class="h-3.5 w-3.5" />
+								</a>
+
+								<a
+									href={cert.pdfUrl}
+									download={cert.downloadName}
+									class="inline-flex min-h-9 items-center gap-1 text-ink-muted hover:text-ink"
+								>
+									<Icon name="download" class="h-3.5 w-3.5" />
+									<span>Download PDF</span>
+								</a>
+							</div>
 						</li>
 					{/each}
 				</ul>

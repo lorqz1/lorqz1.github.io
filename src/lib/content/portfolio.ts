@@ -54,6 +54,10 @@ export interface Certification {
 	readonly code: string;
 	readonly title: string;
 	readonly nativeTitle?: string;
+	readonly issued: string;
+	readonly credentialId?: string;
+	readonly pdfUrl: string;
+	readonly downloadName: string;
 }
 
 export interface ContactChannel {
@@ -117,10 +121,10 @@ export const PROJECTS: readonly Project[] = [
 		status: 'Ongoing · Fapet IPB',
 		statusVariant: 'ongoing',
 		summary:
-			'ESP32 barn monitor that streams live temperature and humidity to a web dashboard and triggers sprinklers above safe limits. Connects CCTV feeds to a machine learning model that detects cow stress behaviors such as prolonged lying.',
+			'ESP32 barn monitor that streams live temperature, humidity, and Barn THI index to a control room dashboard with automatic or manual sprinkler control, paired with CCTV machine learning stress detection.',
 		highlights: [
-			'Built an ESP32 sensor node streaming live barn temperature and humidity data to a team web dashboard.',
-			'Added automated sprinkler actuator control that activates above safe thermal thresholds.',
+			'Built an ESP32 sensor node streaming live barn temperature, air humidity, and Barn THI index to the Barn A control room dashboard.',
+			'Added automatic and manual barn sprinkler controls triggered above safe thermal thresholds.',
 			'Connected CCTV camera feeds to a machine learning model to classify cow stress behaviors, such as prolonged lying versus normal activity.'
 		],
 		tags: ['ESP32', 'IoT', 'Web Dashboard', 'Machine Learning', 'CCTV'],
@@ -130,13 +134,14 @@ export const PROJECTS: readonly Project[] = [
 		media: [
 			{
 				type: 'image',
-				src: '/images/projects/costmosys-dashboard.svg',
-				caption: 'COSTMOSYS barn telemetry dashboard (placeholder: replace with project photo)'
+				src: '/images/projects/costmosys-dashboard.jpg',
+				caption: 'COSTMOSYS Barn A control room with sprinkler mode controls, temperature, humidity, and THI index'
 			},
 			{
-				type: 'image',
-				src: '/images/projects/costmosys-hardware.svg',
-				caption: 'ESP32 sensor node, sprinkler relay, and CCTV setup (placeholder: replace with photo or video)'
+				type: 'video',
+				src: 'https://github.com/lorqz1/lorqz1.github.io/releases/download/media-v1/costmosys-demo.mp4',
+				poster: '/images/projects/costmosys-demo-poster.jpg',
+				caption: 'COSTMOSYS field barn monitoring and hardware demo video'
 			}
 		]
 	},
@@ -149,11 +154,11 @@ export const PROJECTS: readonly Project[] = [
 		status: 'Live Demo',
 		statusVariant: 'live',
 		summary:
-			'Streamlit app that predicts telecom customer churn with calibrated probabilities, batch CSV scoring, and rule-based retention actions. Refactored from a machine learning course project into modular code with automated tests.',
+			'Streamlit app predicting telecom customer churn with a calibrated Logistic Regression model (ROC-AUC 0.8324, 0.32 threshold), batch CSV scoring, and rule-based retention actions.',
 		highlights: [
-			'Calibrated predicted churn probabilities so risk scores match real-world likelihoods.',
-			'Added batch CSV scoring and rule-based retention action recommendations.',
-			'Refactored the machine learning capstone into a modular Python codebase with automated tests before deployment.'
+			'Calibrated Logistic Regression churn probabilities (ROC-AUC 0.8324, recall 0.7353, threshold 0.32) so risk tiers match real-world likelihoods.',
+			'Supports both single-customer simulation and batch CSV scoring with rule-based retention actions.',
+			'Refactored from a machine learning course project into modular Python code verified by automated tests before deployment.'
 		],
 		tags: ['Python', 'Streamlit', 'Calibrated ML', 'Batch CSV', 'Automated Tests'],
 		demoUrl: 'https://machine-learning-project-u8yovshrqrc5tm5s2y2qto.streamlit.app/',
@@ -162,13 +167,8 @@ export const PROJECTS: readonly Project[] = [
 		media: [
 			{
 				type: 'image',
-				src: '/images/projects/telco-churn-app.svg',
-				caption: 'Streamlit churn prediction interface (placeholder: replace with screenshot)'
-			},
-			{
-				type: 'image',
-				src: '/images/projects/telco-churn-batch.svg',
-				caption: 'Batch CSV scoring and retention output (placeholder: replace with screenshot or video)'
+				src: '/images/projects/telco-churn-app.jpg',
+				caption: 'Streamlit prediction interface with calibrated Logistic Regression metrics and churn risk rules'
 			}
 		]
 	},
@@ -181,20 +181,30 @@ export const PROJECTS: readonly Project[] = [
 		status: 'Archive',
 		statusVariant: 'archive',
 		summary:
-			'IoT pocket assistant for university students that records daily tasks and small expenses without pulling focus away from coursework.',
+			'BMO-inspired IoT pocket assistant and companion web app for university students to log daily tasks and small expenses by voice or command without losing study focus.',
 		highlights: [
-			'Helps prevent missed assignment deadlines caused by heavy coursework and fragmented focus.',
-			'Logs daily micro-expenses automatically so small purchases do not pile up into end-of-month budget deficits.'
+			'Built a physical BMO-style IoT pocket assistant with a TFT display to keep deadlines and reminders visible on a study desk.',
+			'Paired the hardware with a web dashboard tracking pending tasks, daily and monthly expenses, registered devices, and natural-language agent commands.'
 		],
-		tags: ['IoT', 'Pocket Assistant', 'Task Management', 'Expense Tracking'],
+		tags: ['IoT', 'Embedded TFT', 'Pocket Assistant', 'Task & Expense Tracker'],
 		demoUrl: 'https://lyla.web.id/',
 		demoLabel: 'Archived Demo',
 		repoUrl: 'https://github.com/izerhaf7/lyla-agent',
 		media: [
 			{
 				type: 'image',
-				src: '/images/projects/taskbot-prototype.svg',
-				caption: 'TASKBOT pocket assistant prototype (placeholder: replace with photo or video)'
+				src: '/images/projects/taskbot-hardware.jpg',
+				caption: 'TASKBOT BMO-style IoT hardware prototype with TFT display on the workbench'
+			},
+			{
+				type: 'image',
+				src: '/images/projects/taskbot-dashboard.png',
+				caption: 'Taskbot web dashboard tracking pending tasks, monthly expenses, devices, and agent commands'
+			},
+			{
+				type: 'image',
+				src: '/images/projects/taskbot-landing.png',
+				caption: 'Taskbot web landing page introducing the voice-driven student assistant'
 			}
 		]
 	},
@@ -207,10 +217,10 @@ export const PROJECTS: readonly Project[] = [
 		status: 'Archive · Sem 3',
 		statusVariant: 'archive',
 		summary:
-			'Web fitness tracker built in semester 3 for logging physical activity, calculating BMI, planning workout schedules, and getting recommendations based on a user profile.',
+			'Web fitness tracker built in semester 3 for logging weekly calories and workout duration, calculating BMI, planning exercise schedules, and viewing activity charts.',
 		highlights: [
-			'Supports physical activity logging, BMI calculation, and weekly workout scheduling.',
-			'Generates fitness recommendations based on each user profile.'
+			'Built a user dashboard tracking weekly calories burned, workout duration, activity charts, and profile metrics.',
+			'Supports BMI calculation, workout scheduling, and fitness recommendations based on user profiles.'
 		],
 		tags: ['Web App', 'Fitness Tracker', 'BMI Calculator', 'Workout Schedule'],
 		demoUrl: 'https://fitkomove.aamrusydiana.my.id/',
@@ -219,8 +229,13 @@ export const PROJECTS: readonly Project[] = [
 		media: [
 			{
 				type: 'image',
-				src: '/images/projects/fitkomove-dashboard.svg',
-				caption: 'Fitkomove activity tracker and BMI planner (placeholder: replace with screenshot)'
+				src: '/images/projects/fitkomove-dashboard.png',
+				caption: 'Fitkomove user dashboard with weekly activity chart, workout duration, and profile metrics'
+			},
+			{
+				type: 'image',
+				src: '/images/projects/fitkomove-landing.jpg',
+				caption: 'Fitkomove landing page for fitness and workout tracking'
 			}
 		]
 	}
@@ -289,26 +304,39 @@ export const CERTIFICATIONS: readonly Certification[] = [
 		id: 'ccnp-core',
 		issuer: 'Cisco Networking Academy',
 		code: 'CCNP',
-		title: 'CCNP Enterprise: Core Networking (v9)'
+		title: 'CCNP Enterprise: Core Networking (v9)',
+		issued: '14 Dec 2026',
+		credentialId: '8823ae4c-7815-4c58-96d5-3cd50c77fb04',
+		pdfUrl: '/certs/ccnp-enterprise-core-networking-v9.pdf',
+		downloadName: 'Thevan-Erlangga-CCNP-Enterprise-Core-Networking-v9.pdf'
 	},
 	{
 		id: 'ccna-srwe',
 		issuer: 'Cisco Networking Academy',
 		code: 'CCNA',
-		title: 'CCNA: Switching, Routing, and Wireless Essentials'
+		title: 'CCNA: Switching, Routing, and Wireless Essentials',
+		issued: '17 Dec 2025',
+		pdfUrl: '/certs/ccna-switching-routing-wireless.pdf',
+		downloadName: 'Thevan-Erlangga-CCNA-Switching-Routing-Wireless.pdf'
 	},
 	{
 		id: 'ccna-intro',
 		issuer: 'Cisco Networking Academy',
 		code: 'CCNA',
-		title: 'CCNA: Introduction to Networks'
+		title: 'CCNA: Introduction to Networks',
+		issued: '29 Dec 2024',
+		pdfUrl: '/certs/ccna-introduction-to-networks.pdf',
+		downloadName: 'Thevan-Erlangga-CCNA-Introduction-to-Networks.pdf'
 	},
 	{
 		id: 'google-gemini',
 		issuer: 'Google',
 		code: 'GEMINI',
 		title: 'Gemini Certified University Student',
-		nativeTitle: 'Siswa Tersertifikasi Gemini - Universitas'
+		nativeTitle: 'Siswa Tersertifikasi Gemini - Universitas',
+		issued: '22 Sep 2026 (Valid until 22 Sep 2029)',
+		pdfUrl: '/certs/google-gemini-university-student.pdf',
+		downloadName: 'Thevan-Erlangga-Gemini-Certified-University-Student.pdf'
 	}
 ];
 
