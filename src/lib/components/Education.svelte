@@ -15,7 +15,7 @@
 		</div>
 
 		<div class="mt-10 grid gap-8 lg:grid-cols-12">
-			<article data-reveal class="rounded-2xl border border-rule bg-surface-raised p-6 sm:p-8 lg:col-span-5">
+			<article class="rounded-2xl border border-rule bg-surface-raised p-6 sm:p-8 lg:col-span-5">
 				<div class="flex items-center justify-between gap-3">
 					<span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-rule bg-paper text-accent-ink">
 						<Icon name="graduation-cap" class="h-5 w-5" />
@@ -47,13 +47,13 @@
 				</div>
 			</article>
 
-			<div data-reveal class="rounded-2xl border border-rule bg-surface-raised p-6 sm:p-8 lg:col-span-7">
-				<div class="flex items-center justify-between border-b border-rule pb-4">
+			<div class="rounded-2xl border border-rule bg-surface-raised p-6 sm:p-8 lg:col-span-7">
+				<div class="flex items-center justify-between gap-3 border-b border-rule pb-4">
 					<div class="flex items-center gap-2.5">
-						<Icon name="award" class="h-5 w-5 text-accent-ink" />
+						<Icon name="award" class="h-5 w-5 shrink-0 text-accent-ink" />
 						<h3 class="font-display text-xl font-bold text-ink">Verified Certifications</h3>
 					</div>
-					<span class="font-mono text-xs tabular-nums text-ink-muted">
+					<span class="shrink-0 whitespace-nowrap font-mono text-xs tabular-nums text-ink-muted">
 						{CERTIFICATIONS.length} CREDENTIALS
 					</span>
 				</div>

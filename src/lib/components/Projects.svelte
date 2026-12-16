@@ -45,7 +45,6 @@
 					<article
 						data-project
 						data-category={project.category}
-						data-reveal
 						class={project.featured
 							? 'rounded-2xl border border-ink bg-surface-raised p-6 sm:p-8'
 							: 'rounded-2xl border border-rule bg-surface-raised p-6 sm:p-7'}

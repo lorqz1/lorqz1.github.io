@@ -80,29 +80,34 @@
 					<!-- Connecting signal bus lines -->
 					<path
 						d="M 118 52 L 154 52"
+						fill="none"
 						stroke="#B84421"
 						stroke-width="1.6"
 						marker-end="url(#signal-arrow)"
 					/>
 					<path
 						d="M 248 52 L 284 52"
+						fill="none"
 						stroke="#B84421"
 						stroke-width="1.6"
 						marker-end="url(#signal-arrow)"
 					/>
 					<path
 						d="M 200 84 L 200 116"
+						fill="none"
 						stroke="#D8D2C5"
 						stroke-width="1.5"
 						stroke-dasharray="4 3"
 					/>
 					<path
 						d="M 66 84 L 66 154 L 116 154"
+						fill="none"
 						stroke="#D8D2C5"
 						stroke-width="1.5"
 					/>
 					<path
 						d="M 334 84 L 334 154 L 284 154"
+						fill="none"
 						stroke="#D8D2C5"
 						stroke-width="1.5"
 					/>

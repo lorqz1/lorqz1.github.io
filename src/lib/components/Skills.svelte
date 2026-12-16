@@ -18,17 +18,19 @@
 
 		<div class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule md:grid-cols-2">
 			{#each SKILL_GROUPS as group (group.id)}
-				<div data-reveal class="bg-surface-raised p-6 sm:p-8">
-					<div class="flex items-center justify-between">
+				<div class="bg-surface-raised p-6 sm:p-8">
+					<div class="flex items-center justify-between gap-3">
 						<div class="flex items-center gap-2.5">
-							<span class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rule bg-paper text-accent-ink">
+							<span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-rule bg-paper text-accent-ink">
 								<Icon name={group.icon} class="h-4 w-4" />
 							</span>
 							<h3 class="font-display text-xl font-bold text-ink">
 								{group.title}
 							</h3>
 						</div>
-						<span class="font-mono text-xs text-ink-muted">{group.domainCode}</span>
+						<span class="shrink-0 whitespace-nowrap font-mono text-xs text-ink-muted">
+							{group.domainCode}
+						</span>
 					</div>
 
 					<ul class="mt-5 flex flex-wrap gap-2">
