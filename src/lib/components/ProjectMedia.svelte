@@ -18,6 +18,16 @@
 	const imageItems = $derived(items.filter((m) => m.type === 'image'));
 	const activeItem = $derived(imageItems[activeIndex]);
 
+	const gridClass = $derived(
+		items.length === 1
+			? 'max-w-2xl'
+			: items.length === 2
+				? 'grid gap-4 sm:grid-cols-2'
+				: 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3'
+	);
+
+	const frameHeight = $derived(items.length === 1 ? 'h-[260px] sm:h-[340px]' : 'h-[220px] sm:h-[240px]');
+
 	function openLightbox(src: string) {
 		const idx = imageItems.findIndex((m) => m.src === src);
 		if (idx < 0 || !dialogEl) return;
@@ -49,8 +59,6 @@
 				<img
 					src={cover.src}
 					alt={cover.caption}
-					width="800"
-					height="500"
 					loading="lazy"
 					class="h-full w-full object-contain motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.02]"
 				/>
@@ -67,6 +75,7 @@
 				poster={cover.poster}
 				controls
 				preload="metadata"
+				playsinline
 				class="aspect-[16/10] w-full bg-media object-contain"
 			>
 				<track kind="captions" label={cover.caption} />
@@ -74,21 +83,19 @@
 		{/if}
 	</div>
 {:else}
-	<div class="grid gap-4 sm:grid-cols-2">
+	<div class={gridClass}>
 		{#each items as item (item.src)}
-			<figure class="overflow-hidden rounded-xl border border-border bg-canvas">
+			<figure class="flex flex-col overflow-hidden rounded-xl border border-border bg-canvas">
 				{#if item.type === 'image'}
 					<button
 						type="button"
 						onclick={() => openLightbox(item.src)}
 						aria-label={`Zoom ${item.caption}`}
-						class="group relative block h-[220px] w-full bg-media"
+						class={`group relative block w-full bg-media ${frameHeight}`}
 					>
 						<img
 							src={item.src}
 							alt={item.caption}
-							width="800"
-							height="500"
 							loading="lazy"
 							class="h-full w-full object-contain motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.015]"
 						/>
@@ -105,12 +112,13 @@
 						poster={item.poster}
 						controls
 						preload="metadata"
-						class="h-[220px] w-full bg-media object-contain"
+						playsinline
+						class={`w-full bg-media object-contain ${frameHeight}`}
 					>
 						<track kind="captions" label={item.caption} />
 					</video>
 				{/if}
-				<figcaption class="border-t border-border bg-surface-alt/60 px-3.5 py-2 text-xs text-ink-muted">
+				<figcaption class="flex-1 border-t border-border bg-surface-alt/60 px-3.5 py-2.5 text-xs leading-relaxed text-ink-muted">
 					{item.caption}
 				</figcaption>
 			</figure>
@@ -144,8 +152,6 @@
 			<img
 				src={activeItem.src}
 				alt={activeItem.caption}
-				width="800"
-				height="500"
 				class="max-h-[68dvh] w-auto max-w-full rounded-lg object-contain"
 			/>
 		</div>
