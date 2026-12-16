@@ -33,12 +33,11 @@ jobs:
       - name: Typecheck and build static site
         run: npm run check && npm run build
 
-      - name: Verify zero client-side JS in index.html
+      - name: Verify built pages exist
         run: |
-          if grep -qi "<script" build/index.html; then
-            echo "Error: Unexpected <script> tag found in build/index.html"
-            exit 1
-          fi
+          test -f build/index.html
+          test -f build/projects/index.html
+          test -f build/.nojekyll
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

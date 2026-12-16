@@ -1,37 +1,33 @@
 # Thevan Erlangga (`lorqz1`) — Portfolio
 
-Personal portfolio for **Thevan Erlangga**, a D4 Applied Bachelor student in Computer Engineering Technology (*Teknologi Rekayasa Komputer*) at **IPB University** (Batch 61), showcasing work across **Hardware & IoT**, **Computer Networks**, **Machine Learning**, and **Web Engineering**.
+Personal portfolio for **Thevan Erlangga**, a D4 Applied Bachelor student in Computer Engineering Technology (*Teknologi Rekayasa Komputer*) at **IPB University** (Batch 61), showcasing projects across **Hardware & IoT**, **Machine Learning**, **Computer Networks**, and **Web Applications**, along with verified **Cisco** and **Google** certifications.
 
 Live site: **[https://lorqz1.github.io/](https://lorqz1.github.io/)**
 
 ---
 
-## Architecture Highlights
+## Featured Projects & Certifications
 
-- **100% Zero Client-Side JavaScript**: Built with **SvelteKit** (`prerender = true`, `csr = false`) and `@sveltejs/adapter-static`. The compiled `build/` directory contains zero `.js` bundles and zero `<script>` tags.
-- **Pure Tailwind CSS v4 + Modern CSS**:
-  - **Domain Filter (`#projects-filter`)**: Pure-CSS radio inputs + `:has(:checked)` selector.
-  - **Expandable Technical Scope**: Native `<details>` / `<summary>` with `::details-content` and `interpolate-size: allow-keywords`.
-  - **Mobile Drawer**: Native HTML `popover` (`popovertarget`) with `@starting-style` transitions and Escape/light-dismiss.
-  - **Scroll Progress Indicator**: Compositor-only CSS `animation-timeline: scroll(root block)` guarded by `@supports` and `prefers-reduced-motion`.
-- **Self-Hosted Variable Fonts**: `Schibsted Grotesk`, `Hanken Grotesk`, and `JetBrains Mono` served directly from `static/fonts/` with zero external font requests.
-- **Deep-Module Structure**:
-  - `src/lib/content/portfolio.ts` — Single typed source of truth for profile, projects, skills, education, certifications, and contact channels.
-  - `src/lib/components/Icon.svelte` — Unified inline SVG icon primitive.
-  - `src/lib/components/{Header,Hero,Projects,Skills,Education,Contact}.svelte` — Focused, single-purpose section modules.
+- **Projects** ([`/projects/`](https://lorqz1.github.io/projects/)):
+  - **COSTMOSYS (Cow Stress Monitoring System)** — ESP32 barn temperature/humidity telemetry, automated sprinkler actuator, and CCTV ML cow stress detection (*Ongoing · Fapet IPB Partnership*).
+  - **Telco Customer Churn Prediction** — Calibrated probability ML application on Streamlit with batch CSV scoring, retention rules, and automated tests.
+  - **TASKBOT** — IoT pocket assistant for student academic task and daily expense tracking (*Archive*).
+  - **Fitkomove** — Web-based fitness tracker with activity logging, BMI calculation, and personalized workout scheduling (*Archive · Semester 3*).
+- **Certifications**:
+  - Cisco Networking Academy: `CCNP Enterprise: Core Networking (v9)`, `CCNA: Switching, Routing, and Wireless Essentials`, `CCNA: Introduction to Networks`
+  - Google: `Gemini Certified University Student` (*Siswa Tersertifikasi Gemini - Universitas*)
 
 ---
 
-## Featured Content
+## Replacing Project Media Placeholders
 
-- **Projects**:
-  - **COSTMOSYS** — ESP32 barn telemetry + automated sprinkler actuator + CCTV ML cow stress detection (*Ongoing · Fapet IPB Partnership*).
-  - **Telco Customer Churn Prediction** — Probability-calibrated Streamlit ML app with batch CSV scoring and automated tests.
-  - **TASKBOT** — IoT pocket assistant for student academic task and daily expense tracking (*Archive*).
-  - **Fitkomove** — Web-based fitness tracker with activity logging, BMI calculation, and personalized scheduling (*Archive · Sem 3*).
-- **Certifications**:
-  - Cisco Networking Academy: `CCNA: Introduction to Networks`, `CCNA: Switching, Routing, and Wireless Essentials`, `CCNP Enterprise: Core Networking (v9)`
-  - Google: `Gemini Certified University Student` (*Siswa Tersertifikasi Gemini - Universitas*)
+Each project currently uses clean SVG placeholders in `static/images/projects/`. To add your real photos or demo videos:
+
+1. Place your `.png`, `.jpg`, `.webp`, or `.mp4` files inside `static/images/projects/`.
+2. Update the `media` array for the corresponding project in [`src/lib/content/portfolio.ts`](src/lib/content/portfolio.ts):
+   - Use `type: 'image'` for photos/screenshots.
+   - Use `type: 'video'` for `.mp4`/`.webm` recordings (optionally with `poster`).
+3. Commit and push to `main` — GitHub Actions will rebuild and deploy automatically.
 
 ---
 
@@ -44,18 +40,9 @@ npm install
 # Start development server
 npm run dev
 
-# Run TypeScript & Svelte diagnostics
+# Run TypeScript & Svelte checks
 npm run check
 
 # Build static output into ./build
 npm run build
-
-# Preview production build
-npm run preview
 ```
-
----
-
-## Deployment (GitHub Pages)
-
-Pushing to `main` triggers [.github/workflows/deploy.yml](.github/workflows/deploy.yml), which runs `npm run check`, builds the static site into `build/`, verifies zero `<script>` tags in `build/index.html`, and deploys to GitHub Pages. `static/.nojekyll` ensures `_app/` CSS assets are served cleanly.
