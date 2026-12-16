@@ -56,7 +56,7 @@
 				No projects match this category.
 			</p>
 		{:else}
-			{#each filteredProjects as project (project.id)}
+			{#each filteredProjects as project, index (project.id)}
 				<article id={project.id} class="folio-card project-entry scroll-mt-24 rounded-[18px] p-5 sm:p-7">
 					<div class="flex flex-wrap items-start justify-between gap-3">
 						<div>
@@ -94,7 +94,7 @@
 					</ul>
 
 					<div class="mt-5">
-						<ProjectMedia items={project.media} projectTitle={project.title} />
+						<ProjectMedia items={project.media} projectTitle={project.title} priority={index === 0} />
 					</div>
 
 					<div class="mt-5 flex flex-wrap items-center gap-3 border-t border-border pt-4">

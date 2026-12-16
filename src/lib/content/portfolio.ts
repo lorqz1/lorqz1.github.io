@@ -105,7 +105,6 @@ export const PROFILE = {
 export const PROFILE_SNAPSHOT: readonly SnapshotRow[] = [
 	{ label: 'University', value: 'IPB University (D4 TRK)' },
 	{ label: 'Cohort', value: '2024 - Present · Batch 61' },
-	{ label: 'GPA', value: '3.75 / 4.00' },
 	{ label: 'Focus', value: 'Hardware & IoT, Networks, ML' },
 	{ label: 'Certifications', value: 'CCNA, CCNP Core v9, Google Gemini' },
 	{ label: 'Availability', value: 'Open to internships & collaborations' },
@@ -144,13 +143,13 @@ export const PROJECTS: readonly Project[] = [
 		media: [
 			{
 				type: 'image',
-				src: '/images/projects/costmosys-dashboard.jpg',
+				src: '/images/projects/costmosys-dashboard.webp',
 				caption: 'COSTMOSYS Barn A control room with sprinkler mode controls, temperature, humidity, and THI index'
 			},
 			{
 				type: 'video',
 				src: 'https://github.com/lorqz1/lorqz1.github.io/releases/download/media-v1/costmosys-demo.mp4',
-				poster: '/images/projects/costmosys-demo-poster.jpg',
+				poster: '/images/projects/costmosys-demo-poster.webp',
 				caption: 'COSTMOSYS field barn monitoring and hardware demo video'
 			}
 		]
@@ -177,7 +176,7 @@ export const PROJECTS: readonly Project[] = [
 		media: [
 			{
 				type: 'image',
-				src: '/images/projects/telco-churn-app.jpg',
+				src: '/images/projects/telco-churn-app.webp',
 				caption: 'Streamlit prediction interface with calibrated Logistic Regression metrics and churn risk rules'
 			}
 		]
@@ -203,17 +202,17 @@ export const PROJECTS: readonly Project[] = [
 		media: [
 			{
 				type: 'image',
-				src: '/images/projects/taskbot-hardware.jpg',
+				src: '/images/projects/taskbot-hardware.webp',
 				caption: 'TASKBOT BMO-style IoT hardware prototype with TFT display on the workbench'
 			},
 			{
 				type: 'image',
-				src: '/images/projects/taskbot-dashboard.png',
+				src: '/images/projects/taskbot-dashboard.webp',
 				caption: 'Taskbot web dashboard tracking pending tasks, monthly expenses, devices, and agent commands'
 			},
 			{
 				type: 'image',
-				src: '/images/projects/taskbot-landing.png',
+				src: '/images/projects/taskbot-landing.webp',
 				caption: 'Taskbot web landing page introducing the voice-driven student assistant'
 			}
 		]
@@ -239,12 +238,12 @@ export const PROJECTS: readonly Project[] = [
 		media: [
 			{
 				type: 'image',
-				src: '/images/projects/fitkomove-dashboard.png',
+				src: '/images/projects/fitkomove-dashboard.webp',
 				caption: 'Fitkomove user dashboard with weekly activity chart, workout duration, and profile metrics'
 			},
 			{
 				type: 'image',
-				src: '/images/projects/fitkomove-landing.jpg',
+				src: '/images/projects/fitkomove-landing.webp',
 				caption: 'Fitkomove landing page for fitness and workout tracking'
 			}
 		]
