@@ -1,17 +1,20 @@
 <script lang="ts">
 	export type IconName =
 		| 'arrow-up-right'
+		| 'arrow-right'
 		| 'github'
 		| 'mail'
 		| 'phone'
 		| 'map-pin'
 		| 'menu'
 		| 'x'
-		| 'chevron-down'
-		| 'cpu'
-		| 'network'
-		| 'brain'
-		| 'code'
+		| 'sun'
+		| 'moon'
+		| 'copy'
+		| 'check'
+		| 'expand'
+		| 'chevron-left'
+		| 'chevron-right'
 		| 'award'
 		| 'graduation-cap';
 
@@ -29,7 +32,7 @@
 	viewBox="0 0 24 24"
 	fill="none"
 	stroke="currentColor"
-	stroke-width="1.6"
+	stroke-width="1.75"
 	stroke-linecap="round"
 	stroke-linejoin="round"
 	aria-hidden="true"
@@ -37,6 +40,9 @@
 	{#if name === 'arrow-up-right'}
 		<path d="M7 17 17 7" />
 		<path d="M8 7h9v9" />
+	{:else if name === 'arrow-right'}
+		<path d="M5 12h14" />
+		<path d="m12 5 7 7-7 7" />
 	{:else if name === 'github'}
 		<path
 			d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
@@ -58,25 +64,22 @@
 	{:else if name === 'x'}
 		<path d="M18 6 6 18" />
 		<path d="m6 6 12 12" />
-	{:else if name === 'chevron-down'}
-		<path d="m6 9 6 6 6-6" />
-	{:else if name === 'cpu'}
-		<rect width="16" height="16" x="4" y="4" rx="2" />
-		<rect width="6" height="6" x="9" y="9" rx="1" />
-		<path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
-	{:else if name === 'network'}
-		<rect x="16" y="16" width="6" height="6" rx="1" />
-		<rect x="2" y="16" width="6" height="6" rx="1" />
-		<rect x="9" y="2" width="6" height="6" rx="1" />
-		<path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
-		<path d="M12 12V8" />
-	{:else if name === 'brain'}
-		<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
-		<path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
-		<path d="M12 5v13" />
-	{:else if name === 'code'}
-		<path d="m16 18 6-6-6-6" />
-		<path d="m8 6-6 6 6 6" />
+	{:else if name === 'sun'}
+		<circle cx="12" cy="12" r="4" />
+		<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+	{:else if name === 'moon'}
+		<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+	{:else if name === 'copy'}
+		<rect width="14" height="14" x="8" y="8" rx="2" />
+		<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+	{:else if name === 'check'}
+		<path d="M20 6 9 17l-5-5" />
+	{:else if name === 'expand'}
+		<path d="m15 3 6 6M9 21l-6-6M21 3l-7 7M3 21l7-7" />
+	{:else if name === 'chevron-left'}
+		<path d="m15 18-6-6 6-6" />
+	{:else if name === 'chevron-right'}
+		<path d="m9 18 6-6-6-6" />
 	{:else if name === 'award'}
 		<circle cx="12" cy="8" r="6" />
 		<path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />

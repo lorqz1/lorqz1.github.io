@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#0F1D18" />
+  <rect x="24" y="24" width="752" height="452" rx="12" stroke="#233A30" stroke-width="1.5" />
+  <line x1="24" y1="74" x2="776" y2="74" stroke="#233A30" stroke-width="1.5" />
+  <circle cx="50" cy="49" r="5" fill="#F59E0B" />
+  <text x="68" y="53" fill="#9AB3A8" font-family="monospace" font-size="13">COSTMOSYS · MEDIA SLOT 02 · PLACEHOLDER</text>
+  <rect x="64" y="114" width="290" height="220" rx="10" fill="#172720" stroke="#2B473B" />
+  <text x="209" y="208" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="14">ESP32 + SENSOR NODE</text>
+  <text x="209" y="236" text-anchor="middle" fill="#9AB3A8" font-family="sans-serif" font-size="14">Barn Temp / Humidity + Relay</text>
+  <rect x="446" y="114" width="290" height="220" rx="10" fill="#172720" stroke="#2B473B" />
+  <text x="591" y="208" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="14">CCTV + ML INFERENCE</text>
+  <text x="591" y="236" text-anchor="middle" fill="#9AB3A8" font-family="sans-serif" font-size="14">Cow Stress Behavior Detection</text>
+  <path d="M354 224h92" stroke="#34D399" stroke-width="2" stroke-dasharray="5 4" />
+  <text x="400" y="395" text-anchor="middle" fill="#EDF5F1" font-family="sans-serif" font-size="18" font-weight="600">Hardware Prototype Photo / Barn Video Slot</text>
+  <text x="400" y="424" text-anchor="middle" fill="#9AB3A8" font-family="monospace" font-size="13">Replace with real photo/video: static/images/projects/costmosys-hardware.jpg</text>
+</svg>
