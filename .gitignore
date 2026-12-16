@@ -4,8 +4,6 @@ build/
 .env
 .env.*
 !.env.example
-.impeccable/config.local.json
-.impeccable/review/
-.impeccable/mocks/
+.impeccable/
 .DS_Store
 Thumbs.db
