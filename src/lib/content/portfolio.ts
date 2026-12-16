@@ -87,6 +87,7 @@ export const PROFILE = {
 	university: 'IPB University, Vocational School',
 	program: 'Teknologi Rekayasa Komputer (D4 Applied Bachelor in Computer Engineering Technology)',
 	period: '2024 - Present · Angkatan 61',
+	gpa: '3.75 / 4.00',
 	coursework: [
 		'Embedded Systems',
 		'Robotics',
@@ -104,12 +105,21 @@ export const PROFILE = {
 export const PROFILE_SNAPSHOT: readonly SnapshotRow[] = [
 	{ label: 'University', value: 'IPB University (D4 TRK)' },
 	{ label: 'Cohort', value: '2024 - Present · Batch 61' },
+	{ label: 'GPA', value: '3.75 / 4.00' },
 	{ label: 'Focus', value: 'Hardware & IoT, Networks, ML' },
 	{ label: 'Certifications', value: 'CCNA, CCNP Core v9, Google Gemini' },
 	{ label: 'Availability', value: 'Open to internships & collaborations' },
 	{ label: 'Origin', value: 'Pekanbaru, Riau, Indonesia' },
 	{ label: 'Languages', value: 'Indonesian (Native), English (Intermediate)' }
 ];
+
+export const CV = {
+	title: 'Curriculum Vitae',
+	summary:
+		'One-page resume covering IPB University coursework (GPA 3.75 / 4.00), four engineering projects, and Cisco and Google certifications.',
+	pdfUrl: '/cv/CV_Thevan_Erlangga.pdf',
+	downloadName: 'CV_Thevan_Erlangga.pdf'
+} as const;
 
 export const PROJECTS: readonly Project[] = [
 	{
