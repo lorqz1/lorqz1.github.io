@@ -7,8 +7,7 @@
 	let theme = $state<'light' | 'dark'>('light');
 
 	$effect(() => {
-		const current = document.documentElement.dataset.theme;
-		theme = current === 'dark' ? 'dark' : 'light';
+		theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 	});
 
 	function toggleTheme() {
@@ -70,7 +69,7 @@
 				type="button"
 				onclick={toggleTheme}
 				aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-				class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-ink transition-colors hover:bg-surface-alt"
+				class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-control bg-surface text-ink transition-colors hover:bg-surface-alt sm:h-9 sm:w-9"
 			>
 				<Icon name={theme === 'dark' ? 'sun' : 'moon'} class="h-4 w-4" />
 			</button>
@@ -80,7 +79,7 @@
 				onclick={() => (menuOpen = !menuOpen)}
 				aria-expanded={menuOpen}
 				aria-controls="mobile-menu"
-				class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 text-sm font-semibold text-ink transition-colors hover:bg-surface-alt md:hidden"
+				class="inline-flex h-11 items-center gap-1.5 rounded-lg border border-border-control bg-surface px-3.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-alt md:hidden"
 			>
 				<Icon name={menuOpen ? 'x' : 'menu'} class="h-4 w-4" />
 				<span>{menuOpen ? 'Close' : 'Menu'}</span>
@@ -102,8 +101,8 @@
 							onclick={() => (menuOpen = false)}
 							aria-current={isActive(item.href) ? 'page' : undefined}
 							class={isActive(item.href)
-								? 'block rounded-lg bg-accent-soft px-3 py-2 text-sm font-semibold text-accent-ink no-underline'
-								: 'block rounded-lg px-3 py-2 text-sm font-medium text-ink no-underline hover:bg-surface-alt'}
+								? 'block rounded-lg bg-accent-soft px-3 py-3 text-sm font-semibold text-accent-ink no-underline'
+								: 'block rounded-lg px-3 py-3 text-sm font-medium text-ink no-underline hover:bg-surface-alt'}
 						>
 							{item.label}
 						</a>

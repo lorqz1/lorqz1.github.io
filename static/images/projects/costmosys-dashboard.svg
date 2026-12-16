@@ -16,5 +16,5 @@
   <rect x="52" y="236" width="696" height="150" rx="8" fill="#111D18" stroke="#233A30" stroke-dasharray="6 5" />
   <text x="400" y="302" text-anchor="middle" fill="#EDF5F1" font-family="sans-serif" font-size="20" font-weight="600">COSTMOSYS Web Dashboard Screenshot</text>
   <text x="400" y="332" text-anchor="middle" fill="#9AB3A8" font-family="monospace" font-size="13">Replace with real photo: static/images/projects/costmosys-dashboard.png</text>
-  <text x="400" y="438" text-anchor="middle" fill="#6F8C80" font-family="monospace" font-size="12">ESP32 Telemetry · Fapet IPB Partnership</text>
+  <text x="400" y="438" text-anchor="middle" fill="#9AB3A8" font-family="monospace" font-size="12">ESP32 Telemetry · Fapet IPB Partnership</text>
 </svg>

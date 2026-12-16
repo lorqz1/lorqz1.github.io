@@ -44,16 +44,18 @@
 				type="button"
 				onclick={() => openLightbox(cover.src)}
 				aria-label={`Preview ${projectTitle} media`}
-				class="group relative block aspect-[16/10] w-full cursor-pointer overflow-hidden bg-media text-left"
+				class="group relative block aspect-[16/10] w-full overflow-hidden bg-media text-left"
 			>
 				<img
 					src={cover.src}
 					alt={cover.caption}
+					width="800"
+					height="500"
 					loading="lazy"
-					class="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+					class="h-full w-full object-contain motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.02]"
 				/>
 				<span
-					class="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md bg-black/70 px-2 py-1 font-mono text-[11px] text-white opacity-90 transition-opacity group-hover:opacity-100"
+					class="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md bg-black/80 px-2.5 py-1 font-mono text-[11px] text-white"
 				>
 					<Icon name="expand" class="h-3 w-3" />
 					<span>{items.length > 1 ? `${items.length} media` : 'Preview'}</span>
@@ -80,16 +82,18 @@
 						type="button"
 						onclick={() => openLightbox(item.src)}
 						aria-label={`Zoom ${item.caption}`}
-						class="group relative block h-[220px] w-full cursor-pointer bg-media"
+						class="group relative block h-[220px] w-full bg-media"
 					>
 						<img
 							src={item.src}
 							alt={item.caption}
+							width="800"
+							height="500"
 							loading="lazy"
-							class="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.015]"
+							class="h-full w-full object-contain motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.015]"
 						/>
 						<span
-							class="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md bg-black/70 px-2 py-1 font-mono text-[11px] text-white"
+							class="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md bg-black/80 px-2.5 py-1 font-mono text-[11px] text-white"
 						>
 							<Icon name="expand" class="h-3 w-3" />
 							<span>Zoom</span>
@@ -130,7 +134,7 @@
 				type="button"
 				onclick={() => dialogEl?.close()}
 				aria-label="Close media viewer"
-				class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-canvas text-ink hover:bg-surface-alt"
+				class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-control bg-canvas text-ink hover:bg-surface-alt sm:h-9 sm:w-9"
 			>
 				<Icon name="x" class="h-4 w-4" />
 			</button>
@@ -140,6 +144,8 @@
 			<img
 				src={activeItem.src}
 				alt={activeItem.caption}
+				width="800"
+				height="500"
 				class="max-h-[68dvh] w-auto max-w-full rounded-lg object-contain"
 			/>
 		</div>
@@ -152,7 +158,7 @@
 						type="button"
 						onclick={() => step(-1)}
 						aria-label="Previous image"
-						class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-canvas text-ink hover:bg-surface-alt"
+						class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-control bg-canvas text-ink hover:bg-surface-alt sm:h-9 sm:w-9"
 					>
 						<Icon name="chevron-left" class="h-4 w-4" />
 					</button>
@@ -163,7 +169,7 @@
 						type="button"
 						onclick={() => step(1)}
 						aria-label="Next image"
-						class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-canvas text-ink hover:bg-surface-alt"
+						class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-control bg-canvas text-ink hover:bg-surface-alt sm:h-9 sm:w-9"
 					>
 						<Icon name="chevron-right" class="h-4 w-4" />
 					</button>

@@ -2,6 +2,11 @@ export type ProjectCategory = 'iot' | 'ml' | 'web';
 export type ProjectStatusVariant = 'ongoing' | 'live' | 'archive';
 export type CertIssuer = 'Cisco Networking Academy' | 'Google';
 
+export interface FilterOption<T extends string = string> {
+	readonly id: T;
+	readonly label: string;
+}
+
 export interface NavItem {
 	readonly id: string;
 	readonly label: string;
@@ -17,7 +22,6 @@ export interface ProjectMedia {
 	readonly type: 'image' | 'video';
 	readonly src: string;
 	readonly caption: string;
-	readonly placeholder?: boolean;
 	readonly poster?: string;
 }
 
@@ -50,7 +54,16 @@ export interface Certification {
 	readonly code: string;
 	readonly title: string;
 	readonly nativeTitle?: string;
-	readonly credentialUrl?: string;
+}
+
+export interface ContactChannel {
+	readonly id: string;
+	readonly label: string;
+	readonly value: string;
+	readonly href: string;
+	readonly copyText?: string;
+	readonly external?: boolean;
+	readonly icon: 'mail' | 'phone' | 'github';
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
@@ -65,11 +78,11 @@ export const PROFILE = {
 	name: 'Thevan Erlangga',
 	initials: 'TE',
 	handle: 'lorqz1',
-	headline: 'Building connected hardware, ML pipelines, and reliable networks.',
-	bio: "I'm Thevan Erlangga, a Computer Engineering Technology (D4) student at IPB University from Pekanbaru, Riau. I build ESP32 IoT systems, calibrated machine learning applications, and Cisco-certified network architectures.",
+	headline: 'Computer engineering projects across IoT hardware, machine learning, and networks.',
+	bio: 'I am Thevan Erlangga, a D4 Computer Engineering Technology student at IPB University from Pekanbaru, Riau. I build ESP32 monitoring hardware, calibrated machine learning tools, and Cisco-certified network setups.',
 	university: 'IPB University, Vocational School',
 	program: 'Teknologi Rekayasa Komputer (D4 Applied Bachelor in Computer Engineering Technology)',
-	period: '2024 – Present · Angkatan 61',
+	period: '2024 - Present · Angkatan 61',
 	coursework: [
 		'Embedded Systems',
 		'Robotics',
@@ -78,7 +91,6 @@ export const PROFILE = {
 		'Computer Networks'
 	],
 	origin: 'Pekanbaru, Riau, Indonesia',
-	languages: 'Indonesian (Native), English (Intermediate)',
 	email: 'erlanggathevan9@gmail.com',
 	phone: '+62 812-6862-9442',
 	whatsappHref: 'https://wa.me/6281268629442',
@@ -87,9 +99,10 @@ export const PROFILE = {
 
 export const PROFILE_SNAPSHOT: readonly SnapshotRow[] = [
 	{ label: 'University', value: 'IPB University (D4 TRK)' },
-	{ label: 'Cohort', value: '2024 – Present · Batch 61' },
-	{ label: 'Core Focus', value: 'Hardware & IoT, Networks, ML' },
+	{ label: 'Cohort', value: '2024 - Present · Batch 61' },
+	{ label: 'Focus', value: 'Hardware & IoT, Networks, ML' },
 	{ label: 'Certifications', value: 'CCNA, CCNP Core v9, Google Gemini' },
+	{ label: 'Availability', value: 'Open to internships & collaborations' },
 	{ label: 'Origin', value: 'Pekanbaru, Riau, Indonesia' },
 	{ label: 'Languages', value: 'Indonesian (Native), English (Intermediate)' }
 ];
@@ -98,17 +111,17 @@ export const PROJECTS: readonly Project[] = [
 	{
 		id: 'costmosys',
 		title: 'COSTMOSYS (Cow Stress Monitoring System)',
-		subtitle: 'Ongoing · Fapet IPB Partnership',
+		subtitle: 'Fapet IPB Partnership',
 		category: 'iot',
 		categoryLabel: 'Hardware & IoT',
 		status: 'Ongoing · Fapet IPB',
 		statusVariant: 'ongoing',
 		summary:
-			'ESP32-based barn environment monitoring system streaming real-time temperature and humidity telemetry to a web dashboard, paired with automated sprinkler actuator control and CCTV Machine Learning stress detection.',
+			'ESP32 barn monitor that streams live temperature and humidity to a web dashboard and triggers sprinklers above safe limits. Connects CCTV feeds to a machine learning model that detects cow stress behaviors such as prolonged lying.',
 		highlights: [
-			'Designed an ESP32 sensor node streaming real-time barn temperature and humidity telemetry to a team-developed web dashboard.',
-			'Implemented automated sprinkler actuator control triggered above safe thermal thresholds.',
-			'Integrated CCTV camera feeds with a Machine Learning model to detect cow stress behaviors (prolonged lying patterns vs. normal activity).'
+			'Built an ESP32 sensor node streaming live barn temperature and humidity data to a team web dashboard.',
+			'Added automated sprinkler actuator control that activates above safe thermal thresholds.',
+			'Connected CCTV camera feeds to a machine learning model to classify cow stress behaviors, such as prolonged lying versus normal activity.'
 		],
 		tags: ['ESP32', 'IoT', 'Web Dashboard', 'Machine Learning', 'CCTV'],
 		demoUrl: 'https://costmosys.firebaseapp.com/',
@@ -118,31 +131,29 @@ export const PROJECTS: readonly Project[] = [
 			{
 				type: 'image',
 				src: '/images/projects/costmosys-dashboard.svg',
-				caption: 'COSTMOSYS real-time barn telemetry dashboard (placeholder — ready for photo)',
-				placeholder: true
+				caption: 'COSTMOSYS barn telemetry dashboard (placeholder: replace with project photo)'
 			},
 			{
 				type: 'image',
 				src: '/images/projects/costmosys-hardware.svg',
-				caption: 'ESP32 sensor node, sprinkler relay & CCTV ML setup (placeholder — ready for photo/video)',
-				placeholder: true
+				caption: 'ESP32 sensor node, sprinkler relay, and CCTV setup (placeholder: replace with photo or video)'
 			}
 		]
 	},
 	{
 		id: 'telco-churn',
 		title: 'Telco Customer Churn Prediction',
-		subtitle: 'Machine Learning · Streamlit Application',
+		subtitle: 'Streamlit Web App',
 		category: 'ml',
 		categoryLabel: 'Machine Learning',
 		status: 'Live Demo',
 		statusVariant: 'live',
 		summary:
-			'Streamlit web application predicting telecommunications customer churn risk with calibrated probabilities, batch CSV scoring, and rule-based retention action recommendations.',
+			'Streamlit app that predicts telecom customer churn with calibrated probabilities, batch CSV scoring, and rule-based retention actions. Refactored from a machine learning course project into modular code with automated tests.',
 		highlights: [
-			'Built calibrated probability models so predicted churn scores accurately reflect real-world risk likelihoods.',
-			'Added batch CSV processing alongside rule-based retention recommendations for customer operations.',
-			'Evolved from a Machine Learning capstone into a modular codebase verified by an automated test suite before deployment.'
+			'Calibrated predicted churn probabilities so risk scores match real-world likelihoods.',
+			'Added batch CSV scoring and rule-based retention action recommendations.',
+			'Refactored the machine learning capstone into a modular Python codebase with automated tests before deployment.'
 		],
 		tags: ['Python', 'Streamlit', 'Calibrated ML', 'Batch CSV', 'Automated Tests'],
 		demoUrl: 'https://machine-learning-project-u8yovshrqrc5tm5s2y2qto.streamlit.app/',
@@ -152,30 +163,28 @@ export const PROJECTS: readonly Project[] = [
 			{
 				type: 'image',
 				src: '/images/projects/telco-churn-app.svg',
-				caption: 'Streamlit churn prediction & calibrated risk interface (placeholder — ready for screenshot)',
-				placeholder: true
+				caption: 'Streamlit churn prediction interface (placeholder: replace with screenshot)'
 			},
 			{
 				type: 'image',
 				src: '/images/projects/telco-churn-batch.svg',
-				caption: 'Batch CSV scoring & retention action output (placeholder — ready for screenshot/video)',
-				placeholder: true
+				caption: 'Batch CSV scoring and retention output (placeholder: replace with screenshot or video)'
 			}
 		]
 	},
 	{
 		id: 'taskbot',
 		title: 'TASKBOT',
-		subtitle: 'IoT Pocket Assistant · Task & Expense Management',
+		subtitle: 'Student Task & Finance Assistant',
 		category: 'iot',
 		categoryLabel: 'Hardware & IoT',
 		status: 'Archive',
 		statusVariant: 'archive',
 		summary:
-			'IoT-based pocket assistant designed to reduce student cognitive overload by automating daily academic task and expense tracking without disrupting study focus.',
+			'IoT pocket assistant for university students that records daily tasks and small expenses without pulling focus away from coursework.',
 		highlights: [
-			'Addresses missed assignment deadlines caused by fragmented focus during heavy coursework.',
-			'Captures daily micro-expenses seamlessly to prevent untracked spending and end-of-month budget deficits.'
+			'Helps prevent missed assignment deadlines caused by heavy coursework and fragmented focus.',
+			'Logs daily micro-expenses automatically so small purchases do not pile up into end-of-month budget deficits.'
 		],
 		tags: ['IoT', 'Pocket Assistant', 'Task Management', 'Expense Tracking'],
 		demoUrl: 'https://lyla.web.id/',
@@ -185,26 +194,25 @@ export const PROJECTS: readonly Project[] = [
 			{
 				type: 'image',
 				src: '/images/projects/taskbot-prototype.svg',
-				caption: 'TASKBOT pocket assistant prototype & workflow (placeholder — ready for photo/video)',
-				placeholder: true
+				caption: 'TASKBOT pocket assistant prototype (placeholder: replace with photo or video)'
 			}
 		]
 	},
 	{
 		id: 'fitkomove',
 		title: 'Fitkomove',
-		subtitle: 'Web Application · Semester 3',
+		subtitle: 'Semester 3 Web Project',
 		category: 'web',
 		categoryLabel: 'Web App',
 		status: 'Archive · Sem 3',
 		statusVariant: 'archive',
 		summary:
-			'Comprehensive fitness tracker web app with an intuitive interface for logging physical activities, calculating BMI, organizing workout schedules, and receiving personalized recommendations.',
+			'Web fitness tracker built in semester 3 for logging physical activity, calculating BMI, planning workout schedules, and getting recommendations based on a user profile.',
 		highlights: [
-			'Provides structured physical activity logging, BMI calculation, and workout schedule management.',
-			'Delivers personalized fitness recommendations tailored to each user profile.'
+			'Supports physical activity logging, BMI calculation, and weekly workout scheduling.',
+			'Generates fitness recommendations based on each user profile.'
 		],
-		tags: ['Web App', 'Fitness Tracker', 'BMI Calculator', 'Personalized Schedule'],
+		tags: ['Web App', 'Fitness Tracker', 'BMI Calculator', 'Workout Schedule'],
 		demoUrl: 'https://fitkomove.aamrusydiana.my.id/',
 		demoLabel: 'Archived Demo',
 		repoUrl: 'https://github.com/Hekalekal/Fitkomove-Web',
@@ -212,24 +220,23 @@ export const PROJECTS: readonly Project[] = [
 			{
 				type: 'image',
 				src: '/images/projects/fitkomove-dashboard.svg',
-				caption: 'Fitkomove activity tracker & BMI planner (placeholder — ready for screenshot)',
-				placeholder: true
+				caption: 'Fitkomove activity tracker and BMI planner (placeholder: replace with screenshot)'
 			}
 		]
 	}
 ];
 
-export const STATUS_STYLES: Record<ProjectStatusVariant, string> = {
-	ongoing: 'border-amber-600/30 bg-amber-500/15 text-amber-800 dark:text-amber-300',
-	live: 'border-emerald-600/30 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300',
-	archive: 'border-border bg-surface-alt text-ink-muted'
-};
-
-export const PROJECT_CATEGORIES: readonly { id: 'all' | ProjectCategory; label: string }[] = [
+export const PROJECT_CATEGORIES: readonly FilterOption<'all' | ProjectCategory>[] = [
 	{ id: 'all', label: 'All' },
 	{ id: 'iot', label: 'Hardware & IoT' },
 	{ id: 'ml', label: 'Machine Learning' },
 	{ id: 'web', label: 'Web App' }
+];
+
+export const CERT_ISSUER_OPTIONS: readonly FilterOption<'all' | CertIssuer>[] = [
+	{ id: 'all', label: 'All (4)' },
+	{ id: 'Cisco Networking Academy', label: 'Cisco (3)' },
+	{ id: 'Google', label: 'Google (1)' }
 ];
 
 export const SKILL_GROUPS: readonly SkillGroup[] = [
@@ -271,7 +278,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
 		items: [
 			'SvelteKit & Tailwind CSS',
 			'HTML5 & Modern CSS',
-			'Real-Time Telemetry Dashboards',
+			'Web Telemetry Dashboards',
 			'Git & GitHub Actions'
 		]
 	}
@@ -304,3 +311,39 @@ export const CERTIFICATIONS: readonly Certification[] = [
 		nativeTitle: 'Siswa Tersertifikasi Gemini - Universitas'
 	}
 ];
+
+export const CONTACT_CHANNELS: readonly ContactChannel[] = [
+	{
+		id: 'email',
+		label: 'Email',
+		value: PROFILE.email,
+		href: `mailto:${PROFILE.email}`,
+		copyText: PROFILE.email,
+		icon: 'mail'
+	},
+	{
+		id: 'phone',
+		label: 'Phone & WhatsApp',
+		value: PROFILE.phone,
+		href: PROFILE.whatsappHref,
+		copyText: '+6281268629442',
+		external: true,
+		icon: 'phone'
+	},
+	{
+		id: 'github',
+		label: 'GitHub',
+		value: `github.com/${PROFILE.handle}`,
+		href: PROFILE.githubUrl,
+		external: true,
+		icon: 'github'
+	}
+];
+
+export function filterProjects(category: 'all' | ProjectCategory): readonly Project[] {
+	return category === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === category);
+}
+
+export function filterCertifications(issuer: 'all' | CertIssuer): readonly Certification[] {
+	return issuer === 'all' ? CERTIFICATIONS : CERTIFICATIONS.filter((c) => c.issuer === issuer);
+}

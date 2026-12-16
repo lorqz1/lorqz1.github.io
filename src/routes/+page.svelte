@@ -1,47 +1,31 @@
 <script lang="ts">
 	import {
-		CERTIFICATIONS,
+		CERT_ISSUER_OPTIONS,
+		filterCertifications,
+		filterProjects,
 		PROFILE,
 		PROFILE_SNAPSHOT,
 		PROJECT_CATEGORIES,
-		PROJECTS,
 		SKILL_GROUPS,
-		STATUS_STYLES,
 		type CertIssuer,
 		type ProjectCategory
 	} from '$lib/content/portfolio';
+	import FilterBar from '$lib/components/FilterBar.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import ProjectMedia from '$lib/components/ProjectMedia.svelte';
 
 	let selectedCategory = $state<'all' | ProjectCategory>('all');
 	let selectedIssuer = $state<'all' | CertIssuer>('all');
 
-	const filteredProjects = $derived(
-		selectedCategory === 'all'
-			? PROJECTS
-			: PROJECTS.filter((p) => p.category === selectedCategory)
-	);
-
-	const filteredCerts = $derived(
-		selectedIssuer === 'all'
-			? CERTIFICATIONS
-			: CERTIFICATIONS.filter((c) => c.issuer === selectedIssuer)
-	);
+	const filteredProjects = $derived(filterProjects(selectedCategory));
+	const filteredCerts = $derived(filterCertifications(selectedIssuer));
 </script>
 
-<!-- Hero + Profile Snapshot -->
 <section id="home" class="pt-10 pb-12 sm:pt-14 sm:pb-16">
 	<div class="mx-auto grid max-w-[1080px] gap-8 px-5 lg:grid-cols-[1.35fr_0.9fr] lg:items-start">
 		<div>
-			<span
-				class="inline-flex items-center gap-2 rounded-full border border-border bg-accent-soft px-3.5 py-1 text-xs font-semibold text-accent-ink"
-			>
-				<span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
-				Open to Hardware, IoT, Networking &amp; ML Opportunities
-			</span>
-
 			<h1
-				class="mt-4 font-display text-[clamp(2.1rem,4.2vw,3.25rem)] leading-[1.12] font-bold tracking-[-0.025em] text-ink"
+				class="font-display text-[clamp(2.1rem,4.2vw,3.25rem)] leading-[1.12] font-bold tracking-[-0.025em] text-ink"
 			>
 				{PROFILE.headline}
 			</h1>
@@ -53,17 +37,16 @@
 			<div class="mt-6 flex flex-wrap items-center gap-3">
 				<a
 					href="/projects/"
-					class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-contrast no-underline transition-all hover:-translate-y-0.5 hover:bg-accent-hover"
+					class="inline-flex min-h-11 items-center rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-contrast no-underline motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 hover:bg-accent-hover"
 				>
-					<span>Explore Projects</span>
-					<Icon name="arrow-right" class="h-4 w-4" />
+					View All Projects
 				</a>
 
 				<a
 					href={PROFILE.githubUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-ink no-underline transition-colors hover:bg-surface-alt"
+					class="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-control bg-surface px-5 py-2.5 text-sm font-semibold text-ink no-underline transition-colors hover:bg-surface-alt"
 				>
 					<Icon name="github" class="h-4 w-4" />
 					<span>GitHub @{PROFILE.handle}</span>
@@ -85,7 +68,6 @@
 	</div>
 </section>
 
-<!-- Featured Projects -->
 <section id="projects" class="py-10 sm:py-12">
 	<div class="mx-auto max-w-[1080px] px-5">
 		<div class="flex flex-wrap items-end justify-between gap-4">
@@ -100,100 +82,102 @@
 
 			<a
 				href="/projects/"
-				class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink hover:underline"
+				class="text-sm font-semibold text-accent-ink hover:underline"
 			>
-				<span>See all project details &amp; media</span>
-				<Icon name="arrow-right" class="h-4 w-4" />
+				See all project details &amp; media
 			</a>
 		</div>
 
-		<div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter featured projects">
-			{#each PROJECT_CATEGORIES as cat (cat.id)}
-				<button
-					type="button"
-					aria-pressed={selectedCategory === cat.id}
-					onclick={() => (selectedCategory = cat.id)}
-					class={selectedCategory === cat.id
-						? 'cursor-pointer rounded-full border border-accent bg-accent px-3.5 py-1.5 text-xs font-semibold text-accent-contrast transition-colors'
-						: 'cursor-pointer rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-alt'}
-				>
-					{cat.label}
-				</button>
-			{/each}
+		<div class="mt-5">
+			<FilterBar
+				options={PROJECT_CATEGORIES}
+				selected={selectedCategory}
+				onSelect={(id) => (selectedCategory = id)}
+				label="Filter featured projects"
+			/>
 		</div>
 
-		<div class="mt-6 grid gap-5 md:grid-cols-2">
-			{#each filteredProjects as project (project.id)}
-				<article class="folio-card flex flex-col justify-between gap-4 rounded-[18px] p-5">
-					<div>
-						<ProjectMedia items={project.media} projectTitle={project.title} compact={true} />
+		<p class="sr-only" aria-live="polite">
+			Showing {filteredProjects.length} projects.
+		</p>
 
-						<div class="mt-4 flex flex-wrap items-center justify-between gap-2">
-							<span class="font-mono text-xs font-medium text-accent-ink">
-								{project.categoryLabel}
-							</span>
-							<span
-								class={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${STATUS_STYLES[project.statusVariant]}`}
-							>
-								{project.status}
-							</span>
+		{#if filteredProjects.length === 0}
+			<p class="mt-6 rounded-xl border border-border bg-surface p-6 text-sm text-ink-muted">
+				No projects match this category.
+			</p>
+		{:else}
+			<div class="mt-6 grid gap-5 md:grid-cols-2">
+				{#each filteredProjects as project (project.id)}
+					<article class="folio-card flex flex-col justify-between gap-4 rounded-[18px] p-5">
+						<div>
+							<ProjectMedia items={project.media} projectTitle={project.title} compact={true} />
+
+							<div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+								<span class="font-mono text-xs font-medium text-accent-ink">
+									{project.categoryLabel}
+								</span>
+								<span
+									class="status-badge px-2.5 py-0.5 text-[11px]"
+									data-variant={project.statusVariant}
+								>
+									{project.status}
+								</span>
+							</div>
+
+							<h3 class="mt-2 font-display text-lg font-bold leading-snug text-ink">
+								<a href={`/projects/#${project.id}`} class="hover:text-accent-ink">
+									{project.title}
+								</a>
+							</h3>
+
+							<p class="mt-2 text-sm leading-relaxed text-ink-muted">
+								{project.summary}
+							</p>
 						</div>
 
-						<h3 class="mt-2 font-display text-lg font-bold leading-snug text-ink">
-							<a href={`/projects/#${project.id}`} class="hover:text-accent-ink">
-								{project.title}
-							</a>
-						</h3>
+						<div class="space-y-3 border-t border-border pt-3.5">
+							<ul class="flex flex-wrap gap-1.5" aria-label="Tech stack">
+								{#each project.tags as tag (tag)}
+									<li class="rounded-md border border-border bg-surface-alt/70 px-2 py-0.5 font-mono text-[11px] text-ink">
+										{tag}
+									</li>
+								{/each}
+							</ul>
 
-						<p class="mt-2 text-sm leading-relaxed text-ink-muted">
-							{project.summary}
-						</p>
-					</div>
-
-					<div class="space-y-3 border-t border-border pt-3.5">
-						<ul class="flex flex-wrap gap-1.5" aria-label="Tech stack">
-							{#each project.tags as tag (tag)}
-								<li class="rounded-md border border-border bg-surface-alt/70 px-2 py-0.5 font-mono text-[11px] text-ink">
-									{tag}
-								</li>
-							{/each}
-						</ul>
-
-						<div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
-							<a
-								href={`/projects/#${project.id}`}
-								class="inline-flex items-center gap-1 text-accent-ink hover:underline"
-							>
-								<span>Details &amp; media</span>
-								<Icon name="arrow-right" class="h-3.5 w-3.5" />
-							</a>
-							<a
-								href={project.demoUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="inline-flex items-center gap-1 text-ink hover:text-accent-ink"
-							>
-								<span>{project.demoLabel}</span>
-								<Icon name="arrow-up-right" class="h-3.5 w-3.5" />
-							</a>
-							<a
-								href={project.repoUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="inline-flex items-center gap-1 text-ink-muted hover:text-ink"
-							>
-								<Icon name="github" class="h-3.5 w-3.5" />
-								<span>Repo</span>
-							</a>
+							<div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
+								<a
+									href={`/projects/#${project.id}`}
+									class="inline-flex min-h-9 items-center text-accent-ink hover:underline"
+								>
+									Details &amp; media
+								</a>
+								<a
+									href={project.demoUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="inline-flex min-h-9 items-center gap-1 text-ink hover:text-accent-ink"
+								>
+									<span>{project.demoLabel}</span>
+									<Icon name="arrow-up-right" class="h-3.5 w-3.5" />
+								</a>
+								<a
+									href={project.repoUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="inline-flex min-h-9 items-center gap-1 text-ink-muted hover:text-ink"
+								>
+									<Icon name="github" class="h-3.5 w-3.5" />
+									<span>Repo</span>
+								</a>
+							</div>
 						</div>
-					</div>
-				</article>
-			{/each}
-		</div>
+					</article>
+				{/each}
+			</div>
+		{/if}
 	</div>
 </section>
 
-<!-- Technical Skills -->
 <section id="skills" class="py-10 sm:py-12">
 	<div class="mx-auto max-w-[1080px] px-5">
 		<h2 class="font-display text-[clamp(1.5rem,2.5vw,1.95rem)] font-bold tracking-tight text-ink">
@@ -220,7 +204,6 @@
 	</div>
 </section>
 
-<!-- Education & Certifications -->
 <section id="education" class="py-10 sm:py-12">
 	<div class="mx-auto max-w-[1080px] px-5">
 		<h2 class="font-display text-[clamp(1.5rem,2.5vw,1.95rem)] font-bold tracking-tight text-ink">
@@ -233,17 +216,17 @@
 		<div class="mt-6 grid gap-5 md:grid-cols-2">
 			<article class="folio-card rounded-[18px] p-5 sm:p-6">
 				<div class="flex flex-wrap items-center justify-between gap-2">
-					<span class="inline-flex items-center gap-2 font-display text-lg font-bold text-ink">
+					<h3 class="inline-flex items-center gap-2 font-display text-lg font-bold text-ink">
 						<Icon name="graduation-cap" class="h-5 w-5 shrink-0 text-accent-ink" />
 						<span>{PROFILE.university}</span>
-					</span>
+					</h3>
 					<span class="shrink-0 whitespace-nowrap font-mono text-xs text-accent-ink">{PROFILE.period}</span>
 				</div>
 
 				<p class="mt-3 text-sm font-semibold text-ink">{PROFILE.program}</p>
 
 				<div class="mt-5 border-t border-border pt-4">
-					<p class="font-mono text-xs font-medium text-ink-muted">RELEVANT COURSEWORK</p>
+					<h4 class="font-mono text-xs font-medium text-ink-muted">RELEVANT COURSEWORK</h4>
 					<ul class="mt-2.5 flex flex-wrap gap-1.5">
 						{#each PROFILE.coursework as course (course)}
 							<li class="rounded-md border border-border bg-canvas px-2.5 py-1 text-xs font-medium text-ink">
@@ -256,32 +239,21 @@
 
 			<article class="folio-card rounded-[18px] p-5 sm:p-6">
 				<div class="flex flex-wrap items-center justify-between gap-3">
-					<span class="inline-flex items-center gap-2 font-display text-lg font-bold text-ink">
-						<Icon name="award" class="h-5 w-5 text-accent-ink" />
+					<h3 class="inline-flex items-center gap-2 font-display text-lg font-bold text-ink">
+						<Icon name="award" class="h-5 w-5 shrink-0 text-accent-ink" />
 						<span>Certifications</span>
-					</span>
+					</h3>
 
-					<div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter certifications by issuer">
-						{#each [
-							{ id: 'all', label: 'All (4)' },
-							{ id: 'Cisco Networking Academy', label: 'Cisco (3)' },
-							{ id: 'Google', label: 'Google (1)' }
-						] as tab (tab.id)}
-							<button
-								type="button"
-								aria-pressed={selectedIssuer === tab.id}
-								onclick={() => (selectedIssuer = tab.id as 'all' | CertIssuer)}
-								class={selectedIssuer === tab.id
-									? 'cursor-pointer rounded-full bg-accent px-2.5 py-1 font-mono text-[11px] font-semibold text-accent-contrast'
-									: 'cursor-pointer rounded-full border border-border bg-canvas px-2.5 py-1 font-mono text-[11px] font-medium text-ink-muted hover:text-ink'}
-							>
-								{tab.label}
-							</button>
-						{/each}
-					</div>
+					<FilterBar
+						options={CERT_ISSUER_OPTIONS}
+						selected={selectedIssuer}
+						onSelect={(id) => (selectedIssuer = id)}
+						label="Filter certifications by issuer"
+						size="sm"
+					/>
 				</div>
 
-				<ul class="mt-4 divide-y divide-border">
+				<ul class="mt-4 divide-y divide-border" aria-live="polite">
 					{#each filteredCerts as cert (cert.id)}
 						<li class="flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0">
 							<div>
